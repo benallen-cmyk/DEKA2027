@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="./manifest.json" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#070a0f" />
   <title>DEKA//10 — Hybrid PB Lab</title>
-  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070a0f'/%3E%3Cpolygon points='32,6 54,19 54,45 32,58 10,45 10,19' fill='none' stroke='%2300e676' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='900' font-size='22'%3E10%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link id="apple-icon-link" rel="apple-touch-icon" href="" />
   <style>
     :root {
@@ -39,7 +39,7 @@
         linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
       background-size: 28px 28px;
       color: var(--text);
-      padding-bottom: 140px;
+      padding-bottom: 145px;
       min-height: 100vh;
     }
 
@@ -49,7 +49,6 @@
       padding: 14px 14px 20px;
     }
 
-    /* Branded Header */
     header.topbar {
       position: sticky;
       top: 0;
@@ -78,12 +77,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-title {
       font-weight: 900;
       font-size: 1.08rem;
@@ -113,7 +107,6 @@
       cursor: pointer;
     }
 
-    /* Hero Race Card */
     .hero-card {
       position: relative;
       overflow: hidden;
@@ -168,7 +161,6 @@
       border-radius: 99px;
       background: #1d283a;
       border: 1px solid var(--border);
-      transition: background 0.25s;
     }
     .week-bar.done {
       background: linear-gradient(90deg, var(--deka), var(--cyan));
@@ -176,7 +168,6 @@
       box-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
     }
 
-    /* Cards & Typography */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -186,9 +177,7 @@
       position: relative;
     }
 
-    .card-accent-left {
-      border-left: 3px solid var(--deka);
-    }
+    .card-accent-left { border-left: 3px solid var(--deka); }
 
     .card-header {
       display: flex;
@@ -210,7 +199,6 @@
     .muted { color: var(--muted); font-size: 0.82rem; }
     .num { font-variant-numeric: tabular-nums; }
 
-    /* Buttons */
     .btn {
       border: none;
       border-radius: 10px;
@@ -240,7 +228,6 @@
     .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .wrap { flex-wrap: wrap; }
 
-    /* Pills & Zone Tags */
     .pill {
       display: inline-flex;
       align-items: center;
@@ -274,7 +261,31 @@
       background: rgba(0, 180, 216, 0.12);
     }
 
-    /* Progress bar on live exercise */
+    .history-box {
+      background: #0b111b;
+      border: 1px solid #1e2a3f;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .history-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .history-label {
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .set-progress-track {
       height: 4px;
       background: #1b2537;
@@ -312,6 +323,28 @@
       letter-spacing: 0.06em;
     }
 
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .stepper button {
+      width: 34px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #0d1420;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .stepper input {
+      text-align: center;
+      padding: 9px 4px;
+      width: 48px;
+    }
+
     .set-list {
       margin: 8px 0 10px;
       display: flex;
@@ -345,7 +378,6 @@
       cursor: pointer;
     }
 
-    /* Zone Preset Chips */
     .zone-chip-grid {
       display: flex;
       flex-wrap: wrap;
@@ -364,7 +396,6 @@
     }
     .zone-chip span { color: var(--deka); font-weight: 900; margin-right: 4px; }
 
-    /* Bottom Navigation */
     nav.bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -406,7 +437,6 @@
       background: rgba(0, 230, 118, 0.1);
     }
 
-    /* Rest Timer Dock */
     .rest-dock {
       position: fixed;
       bottom: calc(64px + env(safe-area-inset-bottom));
@@ -434,7 +464,6 @@
       min-width: 54px;
     }
 
-    /* Championship PB Celebration Banner */
     .pb-toast {
       position: fixed;
       top: 14px;
@@ -475,7 +504,6 @@
       font-weight: 600;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -578,7 +606,6 @@
   const STORAGE_KEY = 'deka_10_hybrid_pb_lab_v2';
   const LEGACY_KEY = 'deka_fit_pb_tracker_v1';
 
-  // Official 10 DEKA Fit Zones + 500m Run
   const DEKA_ZONES = [
     { zone: 'Z1', name: 'RAM Reverse Lunges', type: 'weight_reps', std: '30 reps · M 25kg / F 15kg', keys: ['lunge'] },
     { zone: 'Z2', name: '500m Row', type: 'time', std: '500m Erg', keys: ['row'] },
@@ -613,1154 +640,4 @@
         { id: 'e5', name: '500m SkiErg', type: 'time', targetSets: 3 },
         { id: 'e6', name: '500m Row', type: 'time', targetSets: 3 },
         { id: 'e7', name: '25 Cal Air Bike', type: 'time', targetSets: 3 },
-        { id: 'e8', name: 'Box Jump / Step-Overs', type: 'reps', targetSets: 3 }
-      ]
-    },
-    {
-      id: 'w3',
-      name: 'Session 03 // Hybrid Race Sim',
-      notes: 'Run-to-station transitions under fatigue',
-      exercises: [
-        { id: 'e9', name: '100m Sled / Tank Push-Pull', type: 'time', targetSets: 4 },
-        { id: 'e10', name: '500m Run', type: 'time', targetSets: 4 },
-        { id: 'e11', name: 'Med Ball Sit-Up Throws', type: 'reps', targetSets: 3 },
-        { id: 'e12', name: 'Goblet Squats', type: 'weight_reps', targetSets: 3 }
-      ]
-    }
-  ];
-
-  const DEFAULT_PROFILE = {
-    athleteName: 'DEKA FIT 2027',
-    raceDate: '2027-05-01',
-    goalTime: 'Sub 45:00',
-    weeklyTarget: 3
-  };
-
-  let state = loadState();
-  let currentTab = 'train';
-  let restSecondsLeft = 0;
-  let restInterval = null;
-  let toastTimeout = null;
-  let pbSearch = '';
-
-  function uid() {
-    return 'id_' + Math.random().toString(36).slice(2, 10);
-  }
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return {
-          workouts: Array.isArray(parsed.workouts) ? parsed.workouts : structuredClone(DEFAULT_WORKOUTS),
-          history: Array.isArray(parsed.history) ? parsed.history : [],
-          activeWorkout: parsed.activeWorkout || null,
-          manualSeeds: parsed.manualSeeds || {},
-          profile: { ...DEFAULT_PROFILE, ...(parsed.profile || {}) },
-          unit: parsed.unit === 'lbs' ? 'lbs' : 'kg',
-          sound: parsed.sound !== false
-        };
-      }
-    } catch (e) {}
-    return {
-      workouts: structuredClone(DEFAULT_WORKOUTS),
-      history: [],
-      activeWorkout: null,
-      manualSeeds: {},
-      profile: structuredClone(DEFAULT_PROFILE),
-      unit: 'kg',
-      sound: true
-    };
-  }
-
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  function esc(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function findZoneInfo(name) {
-    const low = String(name || '').toLowerCase();
-    for (const z of DEKA_ZONES) {
-      if (z.keys.some(k => low.includes(k))) return z;
-    }
-    return null;
-  }
-
-  function exKey(name, type) {
-    return name.trim().toLowerCase() + '|' + type;
-  }
-
-  function typeLabel(type) {
-    if (type === 'weight_reps') return 'Weight × Reps';
-    if (type === 'reps') return 'Max Reps';
-    return 'Faster Time';
-  }
-
-  function formatTime(totalSec) {
-    const s = Math.max(0, Math.round(totalSec));
-    const m = Math.floor(s / 60);
-    const rem = s % 60;
-    return m + ':' + String(rem).padStart(2, '0');
-  }
-
-  function calcE1RM(weight, reps) {
-    if (!weight || weight <= 0 || !reps || reps <= 0) return 0;
-    if (reps === 1) return weight;
-    return weight * (1 + reps / 30);
-  }
-
-  function formatSetValue(type, set) {
-    if (type === 'weight_reps') return `${set.weight} ${state.unit} × ${set.reps}`;
-    if (type === 'reps') return `${set.reps} reps`;
-    return formatTime(set.seconds);
-  }
-
-  function getStartOfWeekMonday() {
-    const dt = new Date();
-    const day = dt.getDay();
-    const diff = day === 0 ? -6 : 1 - day;
-    dt.setHours(0, 0, 0, 0);
-    dt.setDate(dt.getDate() + diff);
-    return dt;
-  }
-
-  function getSessionsThisWeek() {
-    const start = getStartOfWeekMonday().getTime();
-    return state.history.filter(h => new Date(h.finishedAt || h.startedAt).getTime() >= start).length;
-  }
-
-  function getDaysToRace() {
-    if (!state.profile.raceDate) return null;
-    const now = new Date(); now.setHours(0, 0, 0, 0);
-    const target = new Date(state.profile.raceDate + 'T00:00:00');
-    if (isNaN(target.getTime())) return null;
-    return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
-  }
-
-  function computeExercisePB(name, type) {
-    const key = exKey(name, type);
-    const entries = [];
-
-    if (state.manualSeeds[key]) {
-      entries.push({ ...state.manualSeeds[key], date: state.manualSeeds[key].date || 'Seeded' });
-    }
-    for (const w of state.history) {
-      for (const ex of w.exercises || []) {
-        if (exKey(ex.name, ex.type) === key) {
-          for (const s of ex.sets || []) entries.push({ ...s, date: w.finishedAt || w.startedAt });
-        }
-      }
-    }
-    if (state.activeWorkout) {
-      for (const ex of state.activeWorkout.exercises || []) {
-        if (exKey(ex.name, ex.type) === key) {
-          for (const s of ex.sets || []) entries.push({ ...s, date: s.timestamp });
-        }
-      }
-    }
-    if (entries.length === 0) return null;
-
-    if (type === 'weight_reps') {
-      let maxWeight = -1, repsAtMaxWeight = 0, maxE1RM = -1, bestE1RMSet = null;
-      for (const e of entries) {
-        const w = Number(e.weight) || 0;
-        const r = Number(e.reps) || 0;
-        if (w > maxWeight || (w === maxWeight && r > repsAtMaxWeight)) {
-          maxWeight = w; repsAtMaxWeight = r;
-        }
-        const e1 = calcE1RM(w, r);
-        if (e1 > maxE1RM) { maxE1RM = e1; bestE1RMSet = { weight: w, reps: r }; }
-      }
-      return { type, maxWeight, repsAtMaxWeight, maxE1RM, bestE1RMSet, count: entries.length };
-    }
-    if (type === 'reps') {
-      let maxReps = -1;
-      for (const e of entries) {
-        const r = Number(e.reps) || 0;
-        if (r > maxReps) maxReps = r;
-      }
-      return { type, maxReps, count: entries.length };
-    }
-    if (type === 'time') {
-      let bestSeconds = Infinity;
-      for (const e of entries) {
-        const sec = Number(e.seconds) || 0;
-        if (sec > 0 && sec < bestSeconds) bestSeconds = sec;
-      }
-      if (!isFinite(bestSeconds)) return null;
-      return { type, bestSeconds, count: entries.length };
-    }
-    return null;
-  }
-
-  function evaluateSetAgainstPB(ex, newSet, prevPB) {
-    if (!prevPB) {
-      return {
-        isPB: true,
-        isFirst: true,
-        label: 'Baseline PB',
-        detail: `${ex.name}: ${formatSetValue(ex.type, newSet)} locked in as your starting mark!`
-      };
-    }
-
-    if (ex.type === 'weight_reps') {
-      const w = newSet.weight, r = newSet.reps, e1 = calcE1RM(w, r);
-      if (w > prevPB.maxWeight || (w === prevPB.maxWeight && r > prevPB.repsAtMaxWeight)) {
-        return {
-          isPB: true, isFirst: false, label: 'Weight PB',
-          detail: `${ex.name}: ${w} ${state.unit} × ${r} (prev: ${prevPB.maxWeight} ${state.unit} × ${prevPB.repsAtMaxWeight})`
-        };
-      }
-      if (e1 > prevPB.maxE1RM + 0.05) {
-        return {
-          isPB: true, isFirst: false, label: 'Strength PB',
-          detail: `${ex.name}: ${w} ${state.unit} × ${r} · Est 1RM ${e1.toFixed(1)} ${state.unit}!`
-        };
-      }
-    } else if (ex.type === 'reps') {
-      if (newSet.reps > prevPB.maxReps) {
-        return {
-          isPB: true, isFirst: false, label: 'Rep PB',
-          detail: `${ex.name}: ${newSet.reps} reps (+${newSet.reps - prevPB.maxReps} over your ${prevPB.maxReps} PB!)`
-        };
-      }
-    } else if (ex.type === 'time') {
-      if (newSet.seconds < prevPB.bestSeconds) {
-        return {
-          isPB: true, isFirst: false, label: 'Speed PB',
-          detail: `${ex.name}: ${formatTime(newSet.seconds)} (-${prevPB.bestSeconds - newSet.seconds}s faster than ${formatTime(prevPB.bestSeconds)}!)`
-        };
-      }
-    }
-    return { isPB: false, isFirst: false, label: '', detail: '' };
-  }
-
-  function formatPBShort(pb) {
-    if (!pb) return 'No mark';
-    if (pb.type === 'weight_reps') return `${pb.maxWeight} ${state.unit} × ${pb.repsAtMaxWeight}`;
-    if (pb.type === 'reps') return `${pb.maxReps} reps`;
-    return formatTime(pb.bestSeconds);
-  }
-
-  // Celebrations
-  function playChime(big = true) {
-    if (!state.sound) return;
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const notes = big ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 783.99];
-      notes.forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.value = freq;
-        const start = ctx.currentTime + i * 0.085;
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(start); osc.stop(start + 0.3);
-      });
-    } catch (e) {}
-  }
-
-  function launchConfetti() {
-    const canvas = document.getElementById('confetti-canvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    const colors = ['#00e676', '#ffb703', '#00b4d8', '#ffffff', '#ff4d6d'];
-    const pieces = [];
-    // Dual cannons: bottom-left & bottom-right
-    for (let i = 0; i < 110; i++) {
-      const leftSide = i % 2 === 0;
-      pieces.push({
-        x: leftSide ? canvas.width * 0.12 : canvas.width * 0.88,
-        y: canvas.height * 0.78,
-        vx: (leftSide ? 1 : -1) * (3 + Math.random() * 10),
-        vy: -(10 + Math.random() * 12),
-        size: 6 + Math.random() * 6,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.28,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 1
-      });
-    }
-    let frame = 0;
-    function tick() {
-      frame++;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      let alive = false;
-      for (const p of pieces) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.36;
-        p.vx *= 0.99;
-        p.rot += p.vrot;
-        if (frame > 80) p.alpha -= 0.025;
-        if (p.alpha > 0 && p.y < canvas.height + 50) {
-          alive = true;
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-          ctx.restore();
-        }
-      }
-      if (alive) requestAnimationFrame(tick);
-      else ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  function showPBToast(title, detail, celebrate) {
-    document.getElementById('pb-toast-title').textContent = title;
-    document.getElementById('pb-toast-sub').textContent = detail;
-    const el = document.getElementById('pb-toast');
-    el.classList.add('show');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => el.classList.remove('show'), 4200);
-    if (celebrate) {
-      launchConfetti();
-      playChime(true);
-      if (navigator.vibrate) navigator.vibrate([90, 50, 140]);
-    } else {
-      playChime(false);
-    }
-  }
-
-  window.hideToast = () => document.getElementById('pb-toast').classList.remove('show');
-
-  // Rest Timer
-  function setRestTimer(seconds) {
-    clearInterval(restInterval);
-    if (seconds <= 0) {
-      restSecondsLeft = 0;
-      if (!state.activeWorkout) document.getElementById('rest-dock').style.display = 'none';
-      else document.getElementById('rest-readout').textContent = '0:00';
-      return;
-    }
-    restSecondsLeft = seconds;
-    document.getElementById('rest-readout').textContent = formatTime(restSecondsLeft);
-    restInterval = setInterval(() => {
-      restSecondsLeft--;
-      if (restSecondsLeft <= 0) {
-        clearInterval(restInterval);
-        restSecondsLeft = 0;
-        document.getElementById('rest-readout').textContent = 'GO!';
-        playChime(false);
-        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
-      } else {
-        document.getElementById('rest-readout').textContent = formatTime(restSecondsLeft);
-      }
-    }, 1000);
-  }
-
-  // Generate crisp Apple Touch Icon dynamically
-  function buildTouchIcon() {
-    try {
-      const c = document.createElement('canvas');
-      c.width = 180; c.height = 180;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#070a0f';
-      ctx.fillRect(0, 0, 180, 180);
-      ctx.strokeStyle = '#00e676';
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const ang = (Math.PI / 3) * i - Math.PI / 2;
-        const x = 90 + 64 * Math.cos(ang);
-        const y = 90 + 64 * Math.sin(ang);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 54px Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('10', 90, 94);
-      document.getElementById('apple-icon-link').href = c.toDataURL('image/png');
-    } catch (e) {}
-  }
-
-  function render() {
-    document.getElementById('unit-btn').textContent = state.unit;
-    document.getElementById('sound-btn').textContent = state.sound ? '🔊' : '🔇';
-
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === currentTab);
-    });
-
-    document.getElementById('rest-dock').style.display = state.activeWorkout ? 'flex' : 'none';
-
-    const app = document.getElementById('app');
-    if (currentTab === 'train') {
-      app.innerHTML = state.activeWorkout ? renderActiveWorkout() : renderWorkoutPicker();
-    } else if (currentTab === 'pbs') {
-      app.innerHTML = renderTrophyRoom();
-    } else {
-      app.innerHTML = renderHistory();
-    }
-  }
-
-  function renderWorkoutPicker() {
-    const doneThisWeek = getSessionsThisWeek();
-    const target = state.profile.weeklyTarget || 3;
-    const daysLeft = getDaysToRace();
-    const countdownText = daysLeft === null
-      ? 'Set race date'
-      : daysLeft > 0 ? `${daysLeft} DAYS TO RACE` : daysLeft === 0 ? 'RACE DAY!' : 'NEXT SEASON';
-
-    let html = `
-      <div class="hero-card">
-        <div class="hero-stripe"></div>
-        <div class="row-between">
-          <div>
-            <div class="hero-kicker">ROAD TO ${esc(state.profile.athleteName)}</div>
-            <div class="hero-headline num">${esc(countdownText)}</div>
-            <div class="muted">Goal: <strong>${esc(state.profile.goalTime || 'Finish Strong')}</strong> · Week: <strong>${doneThisWeek}/${target}</strong> sessions</div>
-          </div>
-          <button class="btn btn-secondary btn-sm" data-action="edit-profile">⚙ Goal</button>
-        </div>
-        <div class="week-bars">
-          ${Array.from({ length: target }, (_, i) => `<div class="week-bar ${i < doneThisWeek ? 'done' : ''}"></div>`).join('')}
-        </div>
-      </div>
-
-      <div class="row-between" style="margin-bottom:10px;">
-        <h2 style="margin:0;">Select Session</h2>
-        <button class="btn btn-secondary btn-sm" data-action="new-workout">+ New Session</button>
-      </div>
-    `;
-
-    for (const w of state.workouts) {
-      html += `
-        <div class="card card-accent-left">
-          <div class="card-header">
-            <div>
-              <h3>${esc(w.name)}</h3>
-              ${w.notes ? `<div class="muted" style="margin-top:2px;">${esc(w.notes)}</div>` : ''}
-            </div>
-            <button class="btn btn-secondary btn-sm" data-action="edit-workout" data-id="${w.id}">Edit</button>
-          </div>
-          <div class="ex-list-mini">
-            ${w.exercises.map(ex => {
-              const z = findZoneInfo(ex.name);
-              const pb = computeExercisePB(ex.name, ex.type);
-              return `<span class="pill">${z ? `<b style="color:var(--deka);">${z.zone}</b> ` : ''}${esc(ex.name)}${pb ? ` · 🏆 ${esc(formatPBShort(pb))}` : ''}</span>`;
-            }).join('')}
-          </div>
-          <button class="btn btn-primary btn-block" data-action="start-workout" data-id="${w.id}">
-            ▶ Start Session
-          </button>
-        </div>
-      `;
-    }
-    return html;
-  }
-
-  function renderActiveWorkout() {
-    const aw = state.activeWorkout;
-    const elapsedSec = Math.floor((Date.now() - new Date(aw.startedAt).getTime()) / 1000);
-    const totalSets = aw.exercises.reduce((acc, e) => acc + e.sets.length, 0);
-    const totalPBs = aw.exercises.reduce((acc, e) => acc + e.sets.filter(s => s.isPB).length, 0);
-
-    let html = `
-      <div class="hero-card" style="padding:12px 14px;">
-        <div class="row-between">
-          <div>
-            <div class="hero-kicker">● LIVE DEKA SESSION</div>
-            <h3 style="margin-top:2px;">${esc(aw.name)}</h3>
-            <div class="muted num" style="margin-top:4px;">
-              ⏱ <span id="elapsed-readout">${formatTime(elapsedSec)}</span> · ${totalSets} sets · 🏆 ${totalPBs} PB${totalPBs === 1 ? '' : 's'}
-            </div>
-          </div>
-          <div class="row">
-            <button class="btn btn-danger btn-sm" data-action="discard-workout">Cancel</button>
-            <button class="btn btn-primary btn-sm" data-action="finish-workout">Finish</button>
-          </div>
-        </div>
-      </div>
-    `;
-
-    aw.exercises.forEach((ex, idx) => {
-      const pb = computeExercisePB(ex.name, ex.type);
-      const z = findZoneInfo(ex.name);
-      const target = ex.targetSets || 3;
-      const pct = Math.min(100, Math.round((ex.sets.length / target) * 100));
-      const lastSet = ex.sets[ex.sets.length - 1];
-      let defA = '', defB = '';
-
-      if (lastSet) {
-        if (ex.type === 'weight_reps') { defA = lastSet.weight; defB = lastSet.reps; }
-        else if (ex.type === 'reps') { defA = lastSet.reps; }
-        else { defA = Math.floor(lastSet.seconds / 60); defB = lastSet.seconds % 60; }
-      } else if (pb) {
-        if (ex.type === 'weight_reps') { defA = pb.maxWeight; defB = pb.repsAtMaxWeight; }
-        else if (ex.type === 'reps') { defA = pb.maxReps; }
-        else { defA = Math.floor(pb.bestSeconds / 60); defB = pb.bestSeconds % 60; }
-      }
-
-      html += `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="row wrap" style="margin-bottom:5px;">
-                ${z ? `<span class="pill pill-zone">${z.zone}</span>` : ''}
-                <span class="pill pill-type">${typeLabel(ex.type)}</span>
-                <span class="pill ${pb ? 'pill-pb' : ''}">🏆 PB: ${esc(formatPBShort(pb))}</span>
-              </div>
-              <h3>${esc(ex.name)}</h3>
-              ${z ? `<div class="muted" style="margin-top:2px; font-size:0.76rem;">Race Std: ${esc(z.std)}</div>` : ''}
-            </div>
-            <span class="muted num" style="font-weight:800;">${ex.sets.length}/${target}</span>
-          </div>
-
-          <div class="set-progress-track"><div class="set-progress-fill" style="width:${pct}%;"></div></div>
-
-          ${ex.sets.length ? `
-            <div class="set-list">
-              ${ex.sets.map((s, sIdx) => `
-                <div class="set-row ${s.isPB ? 'is-pb' : ''}">
-                  <div class="row">
-                    <span class="muted num" style="min-width:44px;">SET ${sIdx + 1}</span>
-                    <strong class="num">${esc(formatSetValue(ex.type, s))}</strong>
-                    ${s.isPB ? `<span class="pill pill-pb">🏆 ${esc(s.pbLabel || 'PB')}</span>` : ''}
-                  </div>
-                  <button class="del-x" data-action="del-set" data-ex="${idx}" data-set="${s.id}" title="Delete set">×</button>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-
-          <div class="row" style="align-items:flex-end; margin-top:8px;">
-            ${ex.type === 'weight_reps' ? `
-              <div class="input-group">
-                <label>Weight (${state.unit})</label>
-                <input type="number" step="0.5" inputmode="decimal" id="in-a-${idx}" value="${defA}" placeholder="0" />
-              </div>
-              <div class="input-group">
-                <label>Reps</label>
-                <input type="number" inputmode="numeric" id="in-b-${idx}" value="${defB}" placeholder="0" />
-              </div>
-            ` : ex.type === 'reps' ? `
-              <div class="input-group">
-                <label>Reps</label>
-                <input type="number" inputmode="numeric" id="in-a-${idx}" value="${defA}" placeholder="0" />
-              </div>
-            ` : `
-              <div class="input-group">
-                <label>Min</label>
-                <input type="number" inputmode="numeric" id="in-a-${idx}" value="${defA}" placeholder="1" />
-              </div>
-              <div class="input-group">
-                <label>Sec</label>
-                <input type="number" inputmode="numeric" id="in-b-${idx}" value="${defB}" placeholder="45" />
-              </div>
-            `}
-            <button class="btn btn-primary" style="height:42px; min-width:98px;" data-action="log-set" data-ex="${idx}">
-              Log Set
-            </button>
-          </div>
-        </div>
-      `;
-    });
-
-    html += `<button class="btn btn-secondary btn-block" data-action="add-live-exercise">+ Add Extra Exercise</button>`;
-    return html;
-  }
-
-  function renderTrophyRoom() {
-    const map = new Map();
-    const register = (name, type) => {
-      if (!name) return;
-      const key = exKey(name, type);
-      if (!map.has(key)) map.set(key, { name: name.trim(), type });
-    };
-    state.workouts.forEach(w => w.exercises.forEach(e => register(e.name, e.type)));
-    state.history.forEach(w => (w.exercises || []).forEach(e => register(e.name, e.type)));
-    Object.keys(state.manualSeeds).forEach(k => {
-      const [n, t] = k.split('|');
-      register(n, t);
-    });
-
-    let items = Array.from(map.values()).map(item => ({
-      ...item,
-      zone: findZoneInfo(item.name),
-      pb: computeExercisePB(item.name, item.type)
-    }));
-
-    // Count how many of Z1..Z10 have a recorded PB
-    const loggedZones = new Set(items.filter(i => i.zone && i.zone.zone.startsWith('Z') && i.pb).map(i => i.zone.zone));
-
-    if (pbSearch.trim()) {
-      const q = pbSearch.trim().toLowerCase();
-      items = items.filter(i => i.name.toLowerCase().includes(q) || (i.zone && i.zone.zone.toLowerCase().includes(q)));
-    }
-
-    let html = `
-      <div class="hero-card" style="padding:12px 14px;">
-        <div class="row-between">
-          <div>
-            <div class="hero-kicker">BENCHMARK READINESS</div>
-            <div class="hero-headline num">${loggedZones.size} / 10 ZONES TRACKED</div>
-          </div>
-          <span class="pill pill-pb" style="font-size:0.85rem;">🏆 ${items.filter(i => i.pb).length} PBs</span>
-        </div>
-      </div>
-
-      <div style="margin-bottom:12px;">
-        <input type="text" id="pb-search" placeholder="Search exercise or zone (e.g. Z5, Row, Lunges)..." value="${esc(pbSearch)}" />
-      </div>
-    `;
-
-    for (const item of items) {
-      const pb = item.pb;
-      html += `
-        <div class="card">
-          <div class="row-between">
-            <div>
-              <div class="row wrap" style="margin-bottom:4px;">
-                ${item.zone ? `<span class="pill pill-zone">${item.zone.zone}</span>` : ''}
-                <span class="pill pill-type">${typeLabel(item.type)}</span>
-                ${pb ? `<span class="pill">${pb.count} sets</span>` : ''}
-              </div>
-              <h3>${esc(item.name)}</h3>
-            </div>
-            <div style="text-align:right;">
-              <div class="pill pill-pb num" style="font-size:0.88rem; padding:5px 10px;">
-                🏆 ${esc(formatPBShort(pb))}
-              </div>
-              <div style="margin-top:6px;">
-                <button class="btn btn-secondary btn-sm" data-action="seed-pb" data-name="${esc(item.name)}" data-type="${item.type}">
-                  Set PB
-                </button>
-              </div>
-            </div>
-          </div>
-          ${pb && pb.type === 'weight_reps' && pb.maxE1RM > 0 ? `
-            <div class="muted num" style="margin-top:6px;">
-              Best Est. 1RM: <strong>${pb.maxE1RM.toFixed(1)} ${state.unit}</strong> (${pb.bestE1RMSet.weight} ${state.unit} × ${pb.bestE1RMSet.reps})
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }
-    return html;
-  }
-
-  function renderHistory() {
-    let html = `
-      <div class="row-between" style="margin-bottom:12px;">
-        <div>
-          <h2 style="margin:0;">Training Logbook</h2>
-          <div class="muted">${state.history.length} completed sessions</div>
-        </div>
-        <div class="row">
-          <button class="btn btn-secondary btn-sm" data-action="export-data">Backup</button>
-          <button class="btn btn-secondary btn-sm" data-action="import-data">Restore</button>
-        </div>
-      </div>
-    `;
-
-    if (state.history.length === 0) {
-      html += `<div class="card"><div class="muted">Complete a session in the Train tab to build your DEKA logbook.</div></div>`;
-      return html;
-    }
-
-    for (const h of [...state.history].reverse()) {
-      const d = new Date(h.finishedAt || h.startedAt);
-      const dateStr = d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
-      const setsCount = (h.exercises || []).reduce((a, e) => a + (e.sets || []).length, 0);
-      const pbsCount = (h.exercises || []).reduce((a, e) => a + (e.sets || []).filter(s => s.isPB).length, 0);
-
-      html += `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3>${esc(h.name)}</h3>
-              <div class="muted num" style="margin-top:2px;">${dateStr} · ${setsCount} sets · ${formatTime(h.durationSec || 0)}</div>
-            </div>
-            <div class="row">
-              ${pbsCount ? `<span class="pill pill-pb">🏆 ${pbsCount} PB${pbsCount > 1 ? 's' : ''}</span>` : ''}
-              <button class="del-x" data-action="del-history" data-id="${h.id}" title="Delete session">×</button>
-            </div>
-          </div>
-          <div style="margin-top:8px; display:flex; flex-direction:column; gap:5px;">
-            ${(h.exercises || []).filter(e => e.sets && e.sets.length).map(e => `
-              <div class="row-between" style="font-size:0.85rem; padding:4px 0; border-top:1px solid rgba(35,48,71,0.55);">
-                <span>${esc(e.name)}</span>
-                <span class="muted num">
-                  ${e.sets.map(s => `${s.isPB ? '🏆' : ''}${esc(formatSetValue(e.type, s))}`).join(', ')}
-                </span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    }
-    return html;
-  }
-
-  // Modals
-  function openModal(html) {
-    document.getElementById('modal-content').innerHTML = html;
-    document.getElementById('modal-backdrop').classList.add('open');
-  }
-  function closeModal() {
-    document.getElementById('modal-backdrop').classList.remove('open');
-  }
-
-  function openProfileModal() {
-    openModal(`
-      <h2>Race Target & Profile</h2>
-      <div class="input-group" style="margin-bottom:10px;">
-        <label>Event / Banner Title</label>
-        <input id="prof-name" value="${esc(state.profile.athleteName)}" placeholder="DEKA FIT 2027" />
-      </div>
-      <div class="row" style="margin-bottom:10px;">
-        <div class="input-group">
-          <label>Target Race Date</label>
-          <input type="date" id="prof-date" value="${esc(state.profile.raceDate)}" />
-        </div>
-        <div class="input-group">
-          <label>Goal Time / Mark</label>
-          <input id="prof-goal" value="${esc(state.profile.goalTime)}" placeholder="Sub 45:00" />
-        </div>
-      </div>
-      <div class="input-group" style="margin-bottom:14px;">
-        <label>Weekly Sessions Target</label>
-        <input type="number" min="1" max="7" id="prof-week" value="${state.profile.weeklyTarget || 3}" />
-      </div>
-      <div class="row" style="justify-content:flex-end;">
-        <button class="btn btn-secondary" id="prof-cancel">Cancel</button>
-        <button class="btn btn-primary" id="prof-save">Save</button>
-      </div>
-    `);
-    document.getElementById('prof-cancel').onclick = closeModal;
-    document.getElementById('prof-save').onclick = () => {
-      state.profile.athleteName = document.getElementById('prof-name').value.trim() || 'DEKA FIT 2027';
-      state.profile.raceDate = document.getElementById('prof-date').value;
-      state.profile.goalTime = document.getElementById('prof-goal').value.trim() || 'Finish Strong';
-      state.profile.weeklyTarget = Math.min(7, Math.max(1, parseInt(document.getElementById('prof-week').value, 10) || 3));
-      saveState();
-      closeModal();
-      render();
-    };
-  }
-
-  function openWorkoutEditor(workoutId) {
-    const existing = state.workouts.find(w => w.id === workoutId);
-    const draft = existing
-      ? structuredClone(existing)
-      : { id: uid(), name: 'New Session', notes: '', exercises: [] };
-
-    function renderEditor() {
-      openModal(`
-        <h2>${existing ? 'Edit Session' : 'Create Session'}</h2>
-        <div class="input-group" style="margin-bottom:10px;">
-          <label>Session Name</label>
-          <input id="ed-name" value="${esc(draft.name)}" placeholder="e.g. Session 01 // Strength" />
-        </div>
-        <div class="input-group" style="margin-bottom:12px;">
-          <label>Notes (optional)</label>
-          <input id="ed-notes" value="${esc(draft.notes || '')}" placeholder="e.g. 90s rest between sets" />
-        </div>
-
-        <div class="muted" style="font-weight:800; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">
-          1-Tap Add DEKA Zone:
-        </div>
-        <div class="zone-chip-grid">
-          ${DEKA_ZONES.map((z, zi) => `
-            <button type="button" class="zone-chip" data-zi="${zi}"><span>${z.zone}</span>${esc(z.name)}</button>
-          `).join('')}
-        </div>
-
-        <div class="row-between" style="margin-bottom:8px;">
-          <strong>Exercises (${draft.exercises.length})</strong>
-          <button class="btn btn-secondary btn-sm" id="ed-add-ex">+ Custom</button>
-        </div>
-
-        <div id="ed-ex-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-          ${draft.exercises.map((ex, i) => `
-            <div style="background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:10px;">
-              <div class="row" style="margin-bottom:8px;">
-                <input class="ed-ex-name" data-i="${i}" value="${esc(ex.name)}" placeholder="Exercise name" />
-                <button class="btn btn-danger btn-sm ed-ex-del" data-i="${i}">×</button>
-              </div>
-              <div class="row">
-                <div class="input-group">
-                  <label>PB Mode</label>
-                  <select class="ed-ex-type" data-i="${i}">
-                    <option value="weight_reps" ${ex.type === 'weight_reps' ? 'selected' : ''}>Weight × Reps (Heavier)</option>
-                    <option value="reps" ${ex.type === 'reps' ? 'selected' : ''}>Max Reps (More)</option>
-                    <option value="time" ${ex.type === 'time' ? 'selected' : ''}>Timed Station (Faster)</option>
-                  </select>
-                </div>
-                <div class="input-group" style="max-width:80px;">
-                  <label>Sets</label>
-                  <input type="number" class="ed-ex-sets" data-i="${i}" value="${ex.targetSets || 3}" min="1" />
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="row-between">
-          ${existing ? `<button class="btn btn-danger btn-sm" id="ed-del-workout">Delete</button>` : `<span></span>`}
-          <div class="row">
-            <button class="btn btn-secondary" id="ed-cancel">Cancel</button>
-            <button class="btn btn-primary" id="ed-save">Save</button>
-          </div>
-        </div>
-      `);
-
-      const syncInputs = () => {
-        draft.name = document.getElementById('ed-name').value;
-        draft.notes = document.getElementById('ed-notes').value;
-        document.querySelectorAll('.ed-ex-name').forEach(el => draft.exercises[el.dataset.i].name = el.value);
-        document.querySelectorAll('.ed-ex-type').forEach(el => draft.exercises[el.dataset.i].type = el.value);
-        document.querySelectorAll('.ed-ex-sets').forEach(el => draft.exercises[el.dataset.i].targetSets = Math.max(1, parseInt(el.value, 10) || 3));
-      };
-
-      document.querySelectorAll('.zone-chip').forEach(ch => {
-        ch.onclick = () => {
-          syncInputs();
-          const z = DEKA_ZONES[Number(ch.dataset.zi)];
-          draft.exercises.push({ id: uid(), name: z.name, type: z.type, targetSets: 3 });
-          renderEditor();
-        };
-      });
-
-      document.getElementById('ed-add-ex').onclick = () => {
-        syncInputs();
-        draft.exercises.push({ id: uid(), name: '', type: 'weight_reps', targetSets: 3 });
-        renderEditor();
-      };
-      document.querySelectorAll('.ed-ex-del').forEach(btn => {
-        btn.onclick = () => {
-          syncInputs();
-          draft.exercises.splice(Number(btn.dataset.i), 1);
-          renderEditor();
-        };
-      });
-      document.getElementById('ed-cancel').onclick = closeModal;
-      if (existing) {
-        document.getElementById('ed-del-workout').onclick = () => {
-          if (confirm(`Delete "${existing.name}"?`)) {
-            state.workouts = state.workouts.filter(w => w.id !== existing.id);
-            saveState();
-            closeModal();
-            render();
-          }
-        };
-      }
-      document.getElementById('ed-save').onclick = () => {
-        syncInputs();
-        draft.name = draft.name.trim() || 'Untitled Session';
-        draft.exercises = draft.exercises.filter(e => e.name.trim().length > 0).map(e => ({ ...e, name: e.name.trim() }));
-        if (existing) {
-          const idx = state.workouts.findIndex(w => w.id === existing.id);
-          state.workouts[idx] = draft;
-        } else {
-          state.workouts.push(draft);
-        }
-        saveState();
-        closeModal();
-        render();
-      };
-    }
-    renderEditor();
-  }
-
-  function openSeedPBModal(name, type) {
-    const key = exKey(name, type);
-    const current = computeExercisePB(name, type);
-    openModal(`
-      <h2>Set Existing PB</h2>
-      <div class="muted" style="margin-bottom:12px;">${esc(name)} · ${typeLabel(type)}</div>
-      <div class="row" style="margin-bottom:14px;">
-        ${type === 'weight_reps' ? `
-          <div class="input-group">
-            <label>Weight (${state.unit})</label>
-            <input type="number" step="0.5" id="seed-a" value="${current ? current.maxWeight : ''}" />
-          </div>
-          <div class="input-group">
-            <label>Reps</label>
-            <input type="number" id="seed-b" value="${current ? current.repsAtMaxWeight : ''}" />
-          </div>
-        ` : type === 'reps' ? `
-          <div class="input-group">
-            <label>Best Reps</label>
-            <input type="number" id="seed-a" value="${current ? current.maxReps : ''}" />
-          </div>
-        ` : `
-          <div class="input-group">
-            <label>Minutes</label>
-            <input type="number" id="seed-a" value="${current ? Math.floor(current.bestSeconds / 60) : ''}" />
-          </div>
-          <div class="input-group">
-            <label>Seconds</label>
-            <input type="number" id="seed-b" value="${current ? current.bestSeconds % 60 : ''}" />
-          </div>
-        `}
-      </div>
-      <div class="row-between">
-        <button class="btn btn-danger btn-sm" id="seed-clear">Clear Seed</button>
-        <div class="row">
-          <button class="btn btn-secondary" id="seed-cancel">Cancel</button>
-          <button class="btn btn-primary" id="seed-save">Save PB</button>
-        </div>
-      </div>
-    `);
-    document.getElementById('seed-cancel').onclick = closeModal;
-    document.getElementById('seed-clear').onclick = () => {
-      delete state.manualSeeds[key];
-      saveState(); closeModal(); render();
-    };
-    document.getElementById('seed-save').onclick = () => {
-      const a = parseFloat(document.getElementById('seed-a').value) || 0;
-      const bEl = document.getElementById('seed-b');
-      const b = bEl ? (parseFloat(bEl.value) || 0) : 0;
-      if (type === 'weight_reps' && a > 0 && b > 0) {
-        state.manualSeeds[key] = { weight: a, reps: b, date: new Date().toISOString() };
-      } else if (type === 'reps' && a > 0) {
-        state.manualSeeds[key] = { reps: a, date: new Date().toISOString() };
-      } else if (type === 'time' && (a * 60 + b) > 0) {
-        state.manualSeeds[key] = { seconds: Math.round(a * 60 + b), date: new Date().toISOString() };
-      }
-      saveState(); closeModal(); render();
-    };
-  }
-
-  // Events
-  document.getElementById('unit-btn').onclick = () => {
-    state.unit = state.unit === 'kg' ? 'lbs' : 'kg';
-    saveState(); render();
-  };
-  document.getElementById('sound-btn').onclick = () => {
-    state.sound = !state.sound;
-    saveState(); render();
-  };
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.onclick = () => { currentTab = btn.dataset.tab; render(); };
-  });
-  document.querySelectorAll('[data-rest]').forEach(btn => {
-    btn.onclick = () => setRestTimer(Number(btn.dataset.rest));
-  });
-  document.getElementById('modal-backdrop').onclick = (e) => {
-    if (e.target.id === 'modal-backdrop') closeModal();
-  };
-
-  document.getElementById('app').addEventListener('input', (e) => {
-    if (e.target.id === 'pb-search') {
-      pbSearch = e.target.value;
-      const cursor = e.target.selectionStart;
-      render();
-      const inp = document.getElementById('pb-search');
-      if (inp) { inp.focus(); inp.setSelectionRange(cursor, cursor); }
-    }
-  });
-
-  document.getElementById('app').addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-action]');
-    if (!btn) return;
-    const action = btn.dataset.action;
-
-    if (action === 'edit-profile') openProfileModal();
-    else if (action === 'new-workout') openWorkoutEditor(null);
-    else if (action === 'edit-workout') openWorkoutEditor(btn.dataset.id);
-    else if (action === 'start-workout') {
-      const template = state.workouts.find(w => w.id === btn.dataset.id);
-      if (!template) return;
-      state.activeWorkout = {
-        id: uid(),
-        workoutId: template.id,
-        name: template.name,
-        startedAt: new Date().toISOString(),
-        exercises: template.exercises.map(ex => ({
-          id: ex.id, name: ex.name, type: ex.type, targetSets: ex.targetSets || 3, sets: []
-        }))
-      };
-      saveState(); render();
-    } else if (action === 'log-set') {
-      const exIdx = Number(btn.dataset.ex);
-      const ex = state.activeWorkout.exercises[exIdx];
-      const a = parseFloat(document.getElementById(`in-a-${exIdx}`).value) || 0;
-      const bEl = document.getElementById(`in-b-${exIdx}`);
-      const b = bEl ? (parseFloat(bEl.value) || 0) : 0;
-
-      const setObj = { id: uid(), timestamp: new Date().toISOString(), isPB: false, pbLabel: '' };
-      if (ex.type === 'weight_reps') {
-        if (a <= 0 || b <= 0) return alert('Enter both weight and reps.');
-        setObj.weight = a; setObj.reps = Math.round(b);
-      } else if (ex.type === 'reps') {
-        if (a <= 0) return alert('Enter reps completed.');
-        setObj.reps = Math.round(a);
-      } else {
-        const totalSec = Math.round(a * 60 + b);
-        if (totalSec <= 0) return alert('Enter a valid time.');
-        setObj.seconds = totalSec;
-      }
-
-      const prevPB = computeExercisePB(ex.name, ex.type);
-      const res = evaluateSetAgainstPB(ex, setObj, prevPB);
-      setObj.isPB = res.isPB;
-      setObj.pbLabel = res.label;
-      ex.sets.push(setObj);
-      saveState(); render();
-
-      if (res.isPB) {
-        showPBToast(
-          res.isFirst ? '🏆 BASELINE MARK SET!' : `🏆 NEW ${res.label.toUpperCase()}!`,
-          res.detail,
-          !res.isFirst
-        );
-      }
-    } else if (action === 'del-set') {
-      const exIdx = Number(btn.dataset.ex);
-      state.activeWorkout.exercises[exIdx].sets = state.activeWorkout.exercises[exIdx].sets.filter(s => s.id !== btn.dataset.set);
-      saveState(); render();
-    } else if (action === 'add-live-exercise') {
-      openModal(`
-        <h2>Add Exercise</h2>
-        <div class="zone-chip-grid" style="margin-top:8px;">
-          ${DEKA_ZONES.map((z, zi) => `
-            <button type="button" class="zone-chip live-z" data-zi="${zi}"><span>${z.zone}</span>${esc(z.name)}</button>
-          `).join('')}
-        </div>
-        <div class="input-group" style="margin-bottom:10px;">
-          <label>Or Custom Exercise</label>
-          <input id="live-ex-name" placeholder="e.g. Kettlebell Swings" />
-        </div>
-        <div class="input-group" style="margin-bottom:14px;">
-          <label>PB Mode</label>
-          <select id="live-ex-type">
-            <option value="weight_reps">Weight × Reps</option>
-            <option value="reps">Max Reps</option>
-            <option value="time">Timed Station (Faster Time)</option>
-          </select>
-        </div>
-        <div class="row" style="justify-content:flex-end;">
-          <button class="btn btn-secondary" id="live-ex-cancel">Cancel</button>
-          <button class="btn btn-primary" id="live-ex-add">Add</button>
-        </div>
-      `);
-      document.querySelectorAll('.live-z').forEach(ch => {
-        ch.onclick = () => {
-          const z = DEKA_ZONES[Number(ch.dataset.zi)];
-          state.activeWorkout.exercises.push({ id: uid(), name: z.name, type: z.type, targetSets: 3, sets: [] });
-          saveState(); closeModal(); render();
-        };
-      });
-      document.getElementById('live-ex-cancel').onclick = closeModal;
-      document.getElementById('live-ex-add').onclick = () => {
-        const name = document.getElementById('live-ex-name').value.trim();
-        const type = document.getElementById('live-ex-type').value;
-        if (!name) return;
-        state.activeWorkout.exercises.push({ id: uid(), name, type, targetSets: 3, sets: [] });
-        saveState(); closeModal(); render();
-      };
-    } else if (action === 'discard-workout') {
-      if (confirm('Discard this live session?')) {
-        state.activeWorkout = null; setRestTimer(0); saveState(); render();
-      }
-    } else if (action === 'finish-workout') {
-      const aw = state.activeWorkout;
-      const totalSets = aw.exercises.reduce((a, e) => a + e.sets.length, 0);
-      if (totalSets === 0) {
-        if (confirm('No sets logged. End session?')) {
-          state.activeWorkout = null; setRestTimer(0); saveState(); render();
-        }
-        return;
-      }
-      const durationSec = Math.floor((Date.now() - new Date(aw.startedAt).getTime()) / 1000);
-      const completed = { ...aw, finishedAt: new Date().toISOString(), durationSec };
-      const pbsHit = [];
-      for (const ex of aw.exercises) {
-        for (const s of ex.sets) {
-          if (s.isPB) pbsHit.push(`${ex.name}: ${formatSetValue(ex.type, s)} (${s.pbLabel})`);
-        }
-      }
-      state.history.push(completed);
-      state.activeWorkout = null;
-      setRestTimer(0);
-      saveState();
-      render();
-
-      if (pbsHit.length > 0) launchConfetti();
-      openModal(`
-        <h2>⚡ Session Banked!</h2>
-        <div class="muted num" style="margin-bottom:12px;">${esc(completed.name)} · ${formatTime(durationSec)} · ${totalSets} sets</div>
-        ${pbsHit.length ? `
-          <div style="background:var(--gold-bg); border:1px solid rgba(255,183,3,0.5); border-radius:12px; padding:12px; margin-bottom:14px;">
-            <strong style="color:var(--gold);">🏆 PBs Smashed (${pbsHit.length}):</strong>
-            <ul style="margin:8px 0 0; padding-left:18px; font-size:0.9rem;">
-              ${pbsHit.map(line => `<li>${esc(line)}</li>`).join('')}
-            </ul>
-          </div>
-        ` : `<div class="muted" style="margin-bottom:14px;">Another brick in the wall toward race day.</div>`}
-        <button class="btn btn-primary btn-block" id="sum-close">Done</button>
-      `);
-      document.getElementById('sum-close').onclick = closeModal;
-    } else if (action === 'seed-pb') {
-      openSeedPBModal(btn.dataset.name, btn.dataset.type);
-    } else if (action === 'del-history') {
-      if (confirm('Delete this session from your logbook?')) {
-        state.history = state.history.filter(h => h.id !== btn.dataset.id);
-        saveState(); render();
-      }
-    } else if (action === 'export-data') {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `deka10-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } else if (action === 'import-data') {
-      const inp = document.createElement('input');
-      inp.type = 'file';
-      inp.accept = 'application/json';
-      inp.onchange = (ev) => {
-        const file = ev.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            if (!Array.isArray(parsed.workouts)) throw new Error('Invalid');
-            state = { ...state, ...parsed, profile: { ...DEFAULT_PROFILE, ...(parsed.profile || {}) } };
-            saveState(); render(); alert('Backup restored!');
-          } catch { alert('Invalid backup file.'); }
-        };
-        reader.readAsText(file);
-      };
-      inp.click();
-    }
-  });
-
-  setInterval(() => {
-    if (state.activeWorkout && currentTab === 'train') {
-      const el = document.getElementById('elapsed-readout');
-      if (el) {
-        const sec = Math.floor((Date.now() - new Date(state.activeWorkout.startedAt).getTime()) / 1000);
-        el.textContent = formatTime(sec);
-      }
-    }
-  }, 1000);
-buildTouchIcon();
-  render();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
+        { id: 'e8', name: 'Box Jump / Step-Overs', type:
